@@ -4,54 +4,49 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.example.apoio.View.CadastroTarefa
-import com.example.apoio.View.CadastroVoluntario
-import com.example.apoio.View.Login
-import com.example.apoio.View.Splash
-import com.example.apoio.View.SplashScreen
-import com.example.apoio.View.TelaBuscaTarefasVoluntarios
-import com.example.apoio.View.TelaInicial
-import com.example.apoio.View.TelaPrincipal
-
+import com.example.apoio.View.*
+import com.example.apoio.model.TarefaViewModelBusca
+import com.example.apoio.model.TarefaViewModelFactory
+import com.example.apoio.repository.ApoioDatabase
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+
         setContent {
-            TelaPrincipal()
+            val navController = rememberNavController()
+            val context = LocalContext.current
+            val db = ApoioDatabase.getDatabase(context)
+            val usuarioDao = db.usuarioDao()
+            val tarefaDao = db.tarefaDao()
+            val tarefaViewModelBusca: TarefaViewModelBusca = viewModel(
+                factory = TarefaViewModelFactory(tarefaDao)
+            )
 
-       //     var navController = rememberNavController()
+            NavHost(navController = navController, startDestination = "telainicial") {
 
-         //   NavHost(
-           //     navController = navController,
-             //   startDestination = "telainicial"
-            //) {
-              //  composable(route = "telainicial"){
-                //    TelaInicial(navController = navController)
-                //}
+                composable("telainicial") { TelaInicial(navController) }
+                composable("splash") { SplashScreen(navController) }
+                composable("splash2") { Splash(navController) }
 
-                //composable(route = "splash") {
-                  //  SplashScreen(navController = navController)
-                //}
-                //composable(route = "splash2") {
-                  //  Splash(navController = navController)
-                //}
+                composable("login") { Login(navController, usuarioDao) }
+                composable("cadastro") { CadastroVoluntario(navController, usuarioDao) }
 
-                //composable(route="login"){
-                  //  Login()
-            //}
+                composable("telaprincipal") { TelaPrincipal(navController) }
 
-              //  composable(route="cadastro"){
-                //    CadastroVoluntario()
-                //}
-         //}
+                composable("busca") { TelaBuscaTarefas(navController, tarefaViewModelBusca) }
 
+                composable("tarefasVoluntario") {
+                    TelaTarefasVoluntario(navController)
+                }
 
+            }
         }
     }
 }
-

@@ -1,4 +1,4 @@
-package com.example.apoio.data
+package com.example.apoio.model
 
 data class Tarefa2 (
 
@@ -13,4 +13,3 @@ data class Tarefa2 (
         val data: String,
         val descricao: String
     )
-

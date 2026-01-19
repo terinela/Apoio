@@ -1,4 +1,4 @@
-package com.example.apoio.data
+package com.example.apoio.model
 
 data class Tarefa (
         val id: Int = 0,
