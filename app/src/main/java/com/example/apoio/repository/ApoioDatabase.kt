@@ -18,7 +18,7 @@ import com.example.apoio.data.entity.VoluntarioEntity
         UsuarioEntity::class,
         VoluntarioEntity::class
     ],
-    version = 3 // Aumente para 2, 3 etc se modificar schema
+    version = 3
 )
 abstract class ApoioDatabase : RoomDatabase() {
 

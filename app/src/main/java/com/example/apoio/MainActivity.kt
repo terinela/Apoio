@@ -4,15 +4,12 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.example.apoio.View.*
-import com.example.apoio.model.TarefaViewModelBusca
-import com.example.apoio.model.TarefaViewModelFactory
-import com.example.apoio.repository.ApoioDatabase
+import com.example.apoio.View.TelaPrincipal
+import com.example.apoio.model.TarefaCepViewModel
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -21,31 +18,19 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             val navController = rememberNavController()
-            val context = LocalContext.current
-            val db = ApoioDatabase.getDatabase(context)
-            val usuarioDao = db.usuarioDao()
-            val tarefaDao = db.tarefaDao()
-            val tarefaViewModelBusca: TarefaViewModelBusca = viewModel(
-                factory = TarefaViewModelFactory(tarefaDao)
-            )
+            val tarefaCepViewModel: TarefaCepViewModel = viewModel()
 
-            NavHost(navController = navController, startDestination = "telainicial") {
+            NavHost(navController = navController, startDestination = "telaprincipal") {
 
-                composable("telainicial") { TelaInicial(navController) }
-                composable("splash") { SplashScreen(navController) }
-                composable("splash2") { Splash(navController) }
-
-                composable("login") { Login(navController, usuarioDao) }
-                composable("cadastro") { CadastroVoluntario(navController, usuarioDao) }
-
-                composable("telaprincipal") { TelaPrincipal(navController) }
-
-                composable("busca") { TelaBuscaTarefas(navController, tarefaViewModelBusca) }
-
-                composable("tarefasVoluntario") {
-                    TelaTarefasVoluntario(navController)
+                // Tela Principal com ViewModel da API
+                composable("telaprincipal") {
+                    TelaPrincipal(navController = navController, viewModel = tarefaCepViewModel)
                 }
 
+                // Exemplos de outras telas
+                composable("cadastro") { /* TelaCadastroVoluntario(navController) */ }
+                composable("cadastroTarefa") { /* TelaCadastroTarefa(navController) */ }
+                composable("busca") { /* TelaBuscaTarefas(navController) */ }
             }
         }
     }

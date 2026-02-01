@@ -6,24 +6,21 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.example.apoio.data.Dao.UsuarioDao
 import com.example.apoio.data.entity.UsuarioEntity
 import kotlinx.coroutines.launch
 
 @Composable
-fun CadastroVoluntario(navController: NavController? = null, usuarioDao: UsuarioDao) {
+fun CadastroVoluntario(navController: NavController, usuarioDao: UsuarioDao) {
 
     var nome by remember { mutableStateOf("") }
     var email by remember { mutableStateOf("") }
     var senha by remember { mutableStateOf("") }
     var confirmarSenha by remember { mutableStateOf("") }
-
     var erro by remember { mutableStateOf("") }
 
     val scope = rememberCoroutineScope()
@@ -34,10 +31,6 @@ fun CadastroVoluntario(navController: NavController? = null, usuarioDao: Usuario
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
 
-        Text("Cadastro de Voluntário", fontSize = 24.sp, color = Color(0xFF4CAF50))
-
-        Spacer(modifier = Modifier.height(24.dp))
-
         OutlinedTextField(
             value = nome,
             onValueChange = { nome = it },
@@ -45,7 +38,6 @@ fun CadastroVoluntario(navController: NavController? = null, usuarioDao: Usuario
             modifier = Modifier.fillMaxWidth()
         )
         Spacer(modifier = Modifier.height(12.dp))
-
         OutlinedTextField(
             value = email,
             onValueChange = { email = it },
@@ -54,7 +46,6 @@ fun CadastroVoluntario(navController: NavController? = null, usuarioDao: Usuario
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email)
         )
         Spacer(modifier = Modifier.height(12.dp))
-
         OutlinedTextField(
             value = senha,
             onValueChange = { senha = it },
@@ -64,7 +55,6 @@ fun CadastroVoluntario(navController: NavController? = null, usuarioDao: Usuario
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password)
         )
         Spacer(modifier = Modifier.height(12.dp))
-
         OutlinedTextField(
             value = confirmarSenha,
             onValueChange = { confirmarSenha = it },
@@ -76,7 +66,7 @@ fun CadastroVoluntario(navController: NavController? = null, usuarioDao: Usuario
         Spacer(modifier = Modifier.height(16.dp))
 
         if (erro.isNotEmpty()) {
-            Text(text = erro, color = Color.Red, fontSize = 14.sp)
+            Text(text = erro, color = MaterialTheme.colorScheme.error)
             Spacer(modifier = Modifier.height(8.dp))
         }
 
@@ -86,24 +76,19 @@ fun CadastroVoluntario(navController: NavController? = null, usuarioDao: Usuario
                 when {
                     nome.isBlank() || email.isBlank() || senha.isBlank() || confirmarSenha.isBlank() ->
                         erro = "Todos os campos são obrigatórios."
-
                     !android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches() ->
                         erro = "Email inválido."
-
                     senha.length < 6 ->
-                        erro = "A senha deve ter no mínimo 6 caracteres."
-
+                        erro = "Senha deve ter no mínimo 6 caracteres."
                     senha != confirmarSenha ->
                         erro = "As senhas não coincidem."
-
                     else -> {
-                        // Salvar na Room
                         scope.launch {
                             try {
                                 usuarioDao.inserir(
                                     UsuarioEntity(nome = nome, email = email, senha = senha)
                                 )
-                                navController?.navigate("login") {
+                                navController.navigate("login") {
                                     popUpTo("cadastro") { inclusive = true }
                                 }
                             } catch (e: Exception) {
@@ -113,11 +98,9 @@ fun CadastroVoluntario(navController: NavController? = null, usuarioDao: Usuario
                     }
                 }
             },
-            modifier = Modifier.fillMaxWidth(),
-            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF4CAF50))
+            modifier = Modifier.fillMaxWidth()
         ) {
-            Text("Cadastrar", color = Color.White)
+            Text("Cadastrar")
         }
-
     }
 }
