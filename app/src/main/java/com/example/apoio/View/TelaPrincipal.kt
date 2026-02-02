@@ -74,9 +74,10 @@ fun TelaPrincipal(navController: NavController? = null, viewModel: TarefaCepView
                 BlocoAcaoModerno("Cadastrar Usuário", "Novo Voluntário") {
                     navController?.navigate("cadastro")
                 }
-                BlocoAcaoModerno("Cadastrar Tarefa", "Nova Tarefa") {
+                BlocoAcaoModerno("Tarefa", "Nova Tarefa") {
                     navController?.navigate("cadastroTarefa")
                 }
+
                 BlocoAcaoModerno("Lista de Tarefas", "Ver Tarefas") {
                     navController?.navigate("busca")
                 }

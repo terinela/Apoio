@@ -15,14 +15,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
-import com.example.apoio.data.entity.TarefaEntity
-import com.example.apoio.model.TarefaViewModelBusca
+import com.example.apoio.model.TarefaCepViewModel
+import com.example.apoio.model.AddressResponse
 
 @Composable
-fun TelaBuscaTarefas(navController: NavController? = null, viewModel: TarefaViewModelBusca) {
+fun TelaBuscaTarefas(navController: NavController, viewModel: TarefaCepViewModel) {
 
     var textoBusca by remember { mutableStateOf("") }
-    val tarefas by viewModel.tarefas.collectAsState()
+    val tarefas by remember { derivedStateOf { viewModel.tarefas } }
 
     Column(
         modifier = Modifier
@@ -36,9 +36,24 @@ fun TelaBuscaTarefas(navController: NavController? = null, viewModel: TarefaView
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
 
-        // Título da Tela
+        Spacer(modifier = Modifier.height(40.dp))
+
+        // Botão Voltar funcional
+        Button(
+            onClick = { navController.popBackStack() },
+            colors = ButtonDefaults.buttonColors(containerColor = Color.White),
+            modifier = Modifier
+                .width(140.dp)
+                .align(Alignment.Start)
+        ) {
+            Text("← Voltar", color = Color(0xFF2E7D32))
+        }
+
+        Spacer(modifier = Modifier.height(24.dp))
+
+        // Título
         Text(
-            "Buscar Tarefas",
+            "Buscar Tarefas por Bairro",
             style = MaterialTheme.typography.headlineSmall.copy(
                 fontWeight = FontWeight.Bold,
                 color = Color.White
@@ -47,27 +62,27 @@ fun TelaBuscaTarefas(navController: NavController? = null, viewModel: TarefaView
 
         Spacer(modifier = Modifier.height(16.dp))
 
+        // Campo de pesquisa
         OutlinedTextField(
             value = textoBusca,
-            onValueChange = { novoTexto ->
-                textoBusca = novoTexto
-                viewModel.pesquisar(novoTexto)
-            },
-            modifier = Modifier.fillMaxWidth(),
-            label = { Text("Pesquisar por título ou área", color = Color.White) },
-            textStyle = LocalTextStyle.current.copy(color = Color.White),
-            singleLine = true
+            onValueChange = { textoBusca = it },
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(Color.White, shape = RoundedCornerShape(8.dp)),
+            label = { Text("Digite o bairro") },
+            textStyle = LocalTextStyle.current.copy(color = Color.Black)
         )
+
         Spacer(modifier = Modifier.height(12.dp))
 
-        // Botão de pesquisa avançada
         Button(
-            onClick = { navController?.navigate("buscaAvancada") },
+            onClick = { viewModel.pesquisarPorBairro(textoBusca) },
             colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2E7D32)),
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text("Pesquisa Avançada", color = Color.White, fontWeight = FontWeight.Bold)
+            Text("Pesquisar", color = Color.White, fontWeight = FontWeight.Bold)
         }
+
 
         Spacer(modifier = Modifier.height(20.dp))
 
@@ -85,71 +100,41 @@ fun TelaBuscaTarefas(navController: NavController? = null, viewModel: TarefaView
 }
 
 @Composable
-fun CardTarefaBusca(tarefa: TarefaEntity) {
+fun CardTarefaBusca(tarefa: AddressResponse) {
     Card(
         modifier = Modifier
             .fillMaxWidth(0.95f)
             .wrapContentHeight()
             .padding(vertical = 6.dp),
-        shape = RoundedCornerShape(24.dp),
-        colors = CardDefaults.cardColors(containerColor = Color(0xFF388E3C)), // verde moderno
-        elevation = CardDefaults.cardElevation(defaultElevation = 10.dp)
+        shape = RoundedCornerShape(16.dp),
+        colors = CardDefaults.cardColors(containerColor = Color(0xFF388E3C)),
+        elevation = CardDefaults.cardElevation(8.dp)
     ) {
         Column(
             modifier = Modifier
-                .background(
-                    brush = Brush.verticalGradient(
-                        colors = listOf(
-                            Color(0xFF66BB6A).copy(alpha = 0.6f),
-                            Color(0xFF388E3C)
-                        )
-                    )
-                )
-                .padding(20.dp)
+                .padding(16.dp)
                 .fillMaxWidth(),
             horizontalAlignment = Alignment.Start
         ) {
             Text(
-                tarefa.titulo,
+                tarefa.logradouro ?: "-",
                 fontWeight = FontWeight.Bold,
-                fontSize = 20.sp,
+                fontSize = 18.sp,
                 color = Color.White
             )
-
-            Spacer(modifier = Modifier.height(6.dp))
-
+            Spacer(modifier = Modifier.height(4.dp))
             Text(
-                "Área: ${tarefa.area}",
+                "${tarefa.bairro} - ${tarefa.localidade} - ${tarefa.uf}",
                 fontWeight = FontWeight.Medium,
                 fontSize = 14.sp,
                 color = Color.White.copy(alpha = 0.9f)
             )
-
-            Spacer(modifier = Modifier.height(8.dp))
-
+            Spacer(modifier = Modifier.height(4.dp))
             Text(
-                tarefa.descricao,
+                "CEP: ${tarefa.cep}",
                 fontSize = 14.sp,
                 color = Color.White.copy(alpha = 0.85f)
             )
-
-            Spacer(modifier = Modifier.height(12.dp))
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                Text(
-                    "📍 ${tarefa.local}",
-                    fontSize = 13.sp,
-                    color = Color.White.copy(alpha = 0.8f)
-                )
-                Text(
-                    "📅 ${tarefa.data}",
-                    fontSize = 13.sp,
-                    color = Color.White.copy(alpha = 0.8f)
-                )
-            }
         }
     }
 }
