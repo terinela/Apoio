@@ -33,7 +33,7 @@ fun Login(navController: NavController, usuarioDao: UsuarioDao) {
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
 
-        // 🟢 TÍTULO
+
         Text(
             text = "Login",
             fontSize = 28.sp,
@@ -43,7 +43,7 @@ fun Login(navController: NavController, usuarioDao: UsuarioDao) {
 
         Spacer(modifier = Modifier.height(24.dp))
 
-        // 📧 EMAIL
+
         OutlinedTextField(
             value = email,
             onValueChange = { email = it },
@@ -58,7 +58,7 @@ fun Login(navController: NavController, usuarioDao: UsuarioDao) {
 
         Spacer(modifier = Modifier.height(12.dp))
 
-        // 🔒 SENHA
+
         OutlinedTextField(
             value = senha,
             onValueChange = { senha = it },
@@ -75,7 +75,7 @@ fun Login(navController: NavController, usuarioDao: UsuarioDao) {
 
         Spacer(modifier = Modifier.height(20.dp))
 
-        // ❌ ERRO
+
         if (erro.isNotEmpty()) {
             Text(
                 text = erro,
@@ -85,7 +85,7 @@ fun Login(navController: NavController, usuarioDao: UsuarioDao) {
             Spacer(modifier = Modifier.height(12.dp))
         }
 
-        // ▶️ BOTÃO ENTRAR
+
         Button(
             onClick = {
                 scope.launch {
@@ -109,7 +109,7 @@ fun Login(navController: NavController, usuarioDao: UsuarioDao) {
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        // ➕ CADASTRO
+
         TextButton(onClick = { navController.navigate("cadastro") }) {
             Text(
                 "Cadastrar novo usuário",

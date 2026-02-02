@@ -43,10 +43,10 @@ fun TelaTarefasVoluntario(
             .padding(horizontal = 16.dp)
     ) {
 
-        // ⬇️ desce tudo um pouco
+
         Spacer(modifier = Modifier.height(40.dp))
 
-        // 🔙 BOTÃO VOLTAR (mais pequeno + mais abaixo)
+
         Button(
             onClick = { navController.popBackStack() },
             modifier = Modifier
@@ -60,7 +60,7 @@ fun TelaTarefasVoluntario(
 
         Spacer(modifier = Modifier.height(20.dp))
 
-        // 🧑‍🤝‍🧑 Título
+
         Text(
             text = "Tarefas do Voluntário",
             fontSize = 24.sp,
@@ -70,7 +70,7 @@ fun TelaTarefasVoluntario(
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        // 🔍 BOTÃO PESQUISAR (AGORA MAIS ACIMA)
+
         Button(
             onClick = { navController.navigate("busca") },
             modifier = Modifier
@@ -89,7 +89,7 @@ fun TelaTarefasVoluntario(
 
         Spacer(modifier = Modifier.height(20.dp))
 
-        // 📋 Lista de tarefas
+
         LazyColumn(
             modifier = Modifier.weight(1f),
             verticalArrangement = Arrangement.spacedBy(12.dp)

@@ -22,13 +22,25 @@ import com.example.apoio.model.AddressResponse
 fun TelaBuscaTarefas(navController: NavController, viewModel: TarefaCepViewModel) {
 
     var textoBusca by remember { mutableStateOf("") }
-    val tarefas by remember { derivedStateOf { viewModel.tarefas } }
+
+    val tarefas = viewModel.tarefas
+
+    // 🔍 FILTRO LOCAL (SEM API)
+    val tarefasFiltradas = remember(textoBusca, tarefas) {
+        if (textoBusca.isBlank()) {
+            tarefas
+        } else {
+            tarefas.filter {
+                it.bairro?.contains(textoBusca, ignoreCase = true) == true
+            }
+        }
+    }
 
     Column(
         modifier = Modifier
             .fillMaxSize()
             .background(
-                brush = Brush.verticalGradient(
+                Brush.verticalGradient(
                     colors = listOf(Color(0xFF43A047), Color(0xFF66BB6A))
                 )
             )
@@ -38,12 +50,12 @@ fun TelaBuscaTarefas(navController: NavController, viewModel: TarefaCepViewModel
 
         Spacer(modifier = Modifier.height(40.dp))
 
-        // Botão Voltar funcional
+
         Button(
             onClick = { navController.popBackStack() },
             colors = ButtonDefaults.buttonColors(containerColor = Color.White),
             modifier = Modifier
-                .width(140.dp)
+                .width(120.dp)
                 .align(Alignment.Start)
         ) {
             Text("← Voltar", color = Color(0xFF2E7D32))
@@ -51,48 +63,46 @@ fun TelaBuscaTarefas(navController: NavController, viewModel: TarefaCepViewModel
 
         Spacer(modifier = Modifier.height(24.dp))
 
-        // Título
+
         Text(
             "Buscar Tarefas por Bairro",
-            style = MaterialTheme.typography.headlineSmall.copy(
-                fontWeight = FontWeight.Bold,
-                color = Color.White
-            )
+            fontSize = 22.sp,
+            fontWeight = FontWeight.Bold,
+            color = Color.White
         )
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        // Campo de pesquisa
+
         OutlinedTextField(
             value = textoBusca,
             onValueChange = { textoBusca = it },
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(Color.White, shape = RoundedCornerShape(8.dp)),
-            label = { Text("Digite o bairro") },
-            textStyle = LocalTextStyle.current.copy(color = Color.Black)
+            modifier = Modifier.fillMaxWidth(),
+            label = { Text("Digite o bairro") }
         )
-
-        Spacer(modifier = Modifier.height(12.dp))
-
-        Button(
-            onClick = { viewModel.pesquisarPorBairro(textoBusca) },
-            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2E7D32)),
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Text("Pesquisar", color = Color.White, fontWeight = FontWeight.Bold)
-        }
-
 
         Spacer(modifier = Modifier.height(20.dp))
 
-        // Lista de tarefas
+
         LazyColumn(
             verticalArrangement = Arrangement.spacedBy(12.dp),
-            modifier = Modifier.fillMaxWidth(),
-            horizontalAlignment = Alignment.CenterHorizontally
+            modifier = Modifier.fillMaxWidth()
         ) {
-            items(tarefas) { tarefa ->
+
+
+            if (tarefasFiltradas.isEmpty() && textoBusca.isNotBlank()) {
+                item {
+                    Text(
+                        text = "Nenhum resultado encontrado",
+                        color = Color.White,
+                        fontWeight = FontWeight.Medium,
+                        modifier = Modifier.padding(16.dp)
+                    )
+                }
+            }
+
+
+            items(tarefasFiltradas) { tarefa ->
                 CardTarefaBusca(tarefa)
             }
         }

@@ -36,7 +36,7 @@ fun CadastroVoluntario(navController: NavController, usuarioDao: UsuarioDao) {
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
 
-        // 🟢 TÍTULO
+
         Text(
             text = "Cadastro",
             fontSize = 28.sp,
@@ -46,7 +46,7 @@ fun CadastroVoluntario(navController: NavController, usuarioDao: UsuarioDao) {
 
         Spacer(modifier = Modifier.height(24.dp))
 
-        // 👤 NOME
+
         OutlinedTextField(
             value = nome,
             onValueChange = { nome = it },
@@ -61,7 +61,7 @@ fun CadastroVoluntario(navController: NavController, usuarioDao: UsuarioDao) {
 
         Spacer(modifier = Modifier.height(12.dp))
 
-        // 📧 EMAIL
+
         OutlinedTextField(
             value = email,
             onValueChange = { email = it },
@@ -77,7 +77,7 @@ fun CadastroVoluntario(navController: NavController, usuarioDao: UsuarioDao) {
 
         Spacer(modifier = Modifier.height(12.dp))
 
-        // 🔒 SENHA
+
         OutlinedTextField(
             value = senha,
             onValueChange = { senha = it },
@@ -94,7 +94,7 @@ fun CadastroVoluntario(navController: NavController, usuarioDao: UsuarioDao) {
 
         Spacer(modifier = Modifier.height(12.dp))
 
-        // 🔁 CONFIRMAR SENHA
+
         OutlinedTextField(
             value = confirmarSenha,
             onValueChange = { confirmarSenha = it },
@@ -111,7 +111,7 @@ fun CadastroVoluntario(navController: NavController, usuarioDao: UsuarioDao) {
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        // ❌ ERRO
+
         if (erro.isNotEmpty()) {
             Text(
                 text = erro,
@@ -121,7 +121,7 @@ fun CadastroVoluntario(navController: NavController, usuarioDao: UsuarioDao) {
             Spacer(modifier = Modifier.height(8.dp))
         }
 
-        // ▶️ BOTÃO CADASTRAR
+
         Button(
             onClick = {
                 erro = ""
