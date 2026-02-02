@@ -59,8 +59,14 @@ class MainActivity : ComponentActivity() {
                 }
 
                 composable("tarefasVoluntario") {
-                    TelaTarefasVoluntario(navController)
+                    TelaTarefasVoluntario(navController, tarefaCepViewModel)
                 }
+
+
+                composable("cadastroTarefa") {
+                    TelaTarefasVoluntario(navController, tarefaCepViewModel)
+                }
+
 
             }
         }
